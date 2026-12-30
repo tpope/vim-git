@@ -67,6 +67,16 @@ syn match  gitReflogHeader /^Reflog:/ contained containedin=gitHead nextgroup=gi
 syn match  gitReflogHeader /^Reflog message:/ contained containedin=gitHead skipwhite contains=@NoSpell
 syn match  gitReflogMiddle /\S\+@{\d\+} (/he=e-2 nextgroup=gitIdentity contains=@NoSpell
 
+syn match gitKeyword "^gpg:" contained containedin=gitHead skipwhite contains=@NoSpell
+syn match gitSignatureGood "^Good \"git\" signature for .*$" contained containedin=gitHead skipwhite contains=@NoSpell
+syn match gitSignatureUndefined "^Good \"git\" signature with .*$" contained containedin=gitHead skipwhite contains=@NoSpell
+syn match gitSignatureUntrusted "^No principal matched\.$" contained containedin=gitHead skipwhite contains=@NoSpell
+syn match gitSignatureBad "^Signature verification failed: .*$" contained containedin=gitHead skipwhite contains=@NoSpell
+syn match gitSignatureUnknown "^Could not verify signature\.$" contained containedin=gitHead skipwhite contains=@NoSpell
+syn match gitSignaturePrincipal "!\?[a-zA-Z0-9.*?_+-]\+@[a-zA-Z0-9.*?-]\+" contained containedin=gitSignatureGood skipwhite contains=@NoSpell
+syn match gitSignatureKeyType " with \zs\S\+\ze key " contained containedin=gitSignatureGood,gitSignatureUndefined skipwhite contains=@NoSpell
+syn match gitSignatureKeyFingerprint "SHA256:.*$" contained containedin=gitSignatureGood,gitSignatureUndefined skipwhite contains=@NoSpell
+
 syn match  gitIdentity /\S.\{-\} <[^>]*>/ contained nextgroup=gitDate skipwhite contains=@NoSpell
 syn region gitEmail matchgroup=gitEmailDelimiter start=/</ end=/>/ keepend oneline contained containedin=gitIdentity contains=@NoSpell
 syn match  gitDate      /\<\u\l\l \u\l\l \d\=\d \d\d:\d\d:\d\d \d\d\d\d [+-]\d\d\d\d/ contained contains=@NoSpell
@@ -107,5 +117,11 @@ hi def link gitStage             gitType
 hi def link gitType              Type
 hi def link gitDiffAdded         diffAdded
 hi def link gitDiffRemoved       diffRemoved
+
+hi def link gitSignaturePrincipal        gitEmail
+hi def link gitSignatureKeyType          Type
+hi def link gitSignatureKeyFingerprint   String
+hi def link gitSignatureBad              Error
+hi def link gitSignatureUnknown          Error
 
 let b:current_syntax = "git"
